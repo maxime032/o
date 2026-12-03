@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Ouvrir dans Obsidian</title>
+<style>body{font:18px -apple-system,sans-serif;text-align:center;padding:20vh 1em}
+a{display:inline-block;margin-top:1em;padding:.8em 1.6em;background:#7c3aed;color:#fff;border-radius:10px;text-decoration:none}</style>
+</head><body>
+<p id="m">Ouverture dans Obsidian…</p>
+<a id="b" href="#">Ouvrir</a>
+<script>
+// https://<hote>/?f=<chemin sans .md>            -> obsidian://open?vault=Maxime&file=...
+// https://<hote>/?f=<chemin sans .md>&id=<id>    -> obsidian://sam-task?f=...&id=...
+var p = new URLSearchParams(location.search), f = p.get("f"), id = p.get("id"), u;
+if (!f) { document.getElementById("m").textContent = "Lien incomplet."; document.getElementById("b").remove(); }
+else {
+  u = id ? "obsidian://sam-task?f=" + encodeURIComponent(f) + "&id=" + encodeURIComponent(id)
+         : "obsidian://open?vault=Maxime&file=" + encodeURIComponent(f);
+  document.getElementById("b").href = u;
+  setTimeout(function(){ location.href = u; }, 150);
+}
+</script></body></html>
