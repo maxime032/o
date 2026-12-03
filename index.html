@@ -18,5 +18,6 @@ else {
          : "obsidian://open?vault=Maxime&file=" + encodeURIComponent(f);
   document.getElementById("b").href = u;
   setTimeout(function(){ location.href = u; }, 150);
+  setTimeout(function(){ window.close(); }, 1800);
 }
 </script></body></html>
